@@ -13,6 +13,10 @@ export function generarReporte(estado: EstadoMatricula): string {
         case "FINALIZADA":
             return `Matrícula finalizada. Nota media: ${estado.notaMedia}`;
 
+        default:
+            const estadoImposible: never = estado;
+            throw new Error(`Estado desconocido: ${estadoImposible}`);
+
     }
 
 }
